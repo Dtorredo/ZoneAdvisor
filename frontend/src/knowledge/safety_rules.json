@@ -1,0 +1,131 @@
+[
+  {
+    "rule_id": "S-101",
+    "module": "Safety",
+    "description": "Lift required for buildings exceeding 6 floors",
+    "priority": 1,
+    "conditions": [
+      { "field": "floors", "operator": ">", "value": 6 }
+    ],
+    "actions": [
+      { "field": "lift_required", "set": true },
+      { "field": "lift_advisory", "set": "At least one passenger lift is required for buildings exceeding 6 storeys." }
+    ],
+    "legal_ref": "National Building Code 2024, Handbook No. 4, Part XII (Staircases, Lifts and Escalator)"
+  },
+  {
+    "rule_id": "S-102",
+    "module": "Safety",
+    "description": "Structural certification mandatory for taller buildings",
+    "priority": 1,
+    "conditions": [
+      { "field": "floors", "operator": ">=", "value": 4 }
+    ],
+    "actions": [
+      { "field": "structural_cert", "set": "Mandatory" }
+    ],
+    "legal_ref": "NBC 2024 General Requirements"
+  },
+  {
+    "rule_id": "S-103",
+    "module": "Safety",
+    "description": "Fire sprinklers requirement",
+    "priority": 1,
+    "conditions": [
+      { "field": "occupancy", "operator": ">", "value": 50 },
+      { "field": "floors", "operator": ">=", "value": 2 }
+    ],
+    "actions": [
+      { "field": "fire_sprinklers", "set": "Required" }
+    ],
+    "legal_ref": "NBC2024 Clause 7.3.1"
+  },
+  {
+    "rule_id": "S-104",
+    "module": "Safety",
+    "description": "Fire Exits Width Constraint",
+    "priority": 1,
+    "conditions": [
+      { "field": "occupancy", "operator": ">", "value": 100 },
+      { "field": "exit_width_m", "operator": "<", "value": 1.5 }
+    ],
+    "actions": [
+      { "field": "safety_status", "set": "FAIL" },
+      { "field": "rejection_reason_safety_exit", "set": "Exit width is below the 1.5m minimum for occupancy above 100." }
+    ],
+    "legal_ref": "NBC2024 Clause 8.2"
+  },
+  {
+    "rule_id": "S-105",
+    "module": "Safety",
+    "description": "Staircase Width Constraint (Residential)",
+    "priority": 1,
+    "conditions": [
+      { "field": "land_use", "operator": "==", "value": "Residential" },
+      { "field": "staircase_width_m", "operator": "<", "value": 0.90 }
+    ],
+    "actions": [
+      { "field": "safety_status", "set": "FAIL" },
+      { "field": "rejection_reason_staircase", "set": "Staircase width cannot be less than 900mm for residential buildings." }
+    ],
+    "legal_ref": "National Building Code 2024, Handbook No. 4, Part XII"
+  },
+  {
+    "rule_id": "S-106",
+    "module": "Safety",
+    "description": "Staircase Requirement (Over 1 Storey)",
+    "priority": 1,
+    "conditions": [
+      { "field": "floors", "operator": ">", "value": 1 },
+      { "field": "has_staircase", "operator": "==", "value": false }
+    ],
+    "actions": [
+      { "field": "safety_status", "set": "FAIL" },
+      { "field": "rejection_reason_nostair", "set": "Buildings over one storey must have at least one staircase." }
+    ],
+    "legal_ref": "National Building Code 2024, Handbook No. 4, Part XII"
+  },
+  {
+    "rule_id": "S-107",
+    "module": "Safety",
+    "description": "Escape Routes Requirement (Over 2 storeys)",
+    "priority": 1,
+    "conditions": [
+      { "field": "floors", "operator": ">", "value": 2 },
+      { "field": "escape_routes", "operator": "<", "value": 2 }
+    ],
+    "actions": [
+      { "field": "safety_status", "set": "FAIL" },
+      { "field": "rejection_reason_escape", "set": "Buildings exceeding two storeys must have a minimum of two escape routes." }
+    ],
+    "legal_ref": "National Building Code 2024, Handbook No. 1, Part XXI (Fire Safety)"
+  },
+  {
+    "rule_id": "S-108",
+    "module": "Safety",
+    "description": "Minimum Ceiling Height",
+    "priority": 1,
+    "conditions": [
+      { "field": "ceiling_height_m", "operator": "<", "value": 2.4 }
+    ],
+    "actions": [
+      { "field": "safety_status", "set": "FAIL" },
+      { "field": "rejection_reason_ceiling", "set": "Minimum ceiling height for habitable rooms is 2.4 meters." }
+    ],
+    "legal_ref": "National Building Code 2024, Part IX"
+  },
+  {
+    "rule_id": "S-109",
+    "module": "Safety",
+    "description": "Ventilation Requirement",
+    "priority": 1,
+    "conditions": [
+      { "field": "ventilation_ratio", "operator": "<", "value": 0.1 }
+    ],
+    "actions": [
+      { "field": "safety_status", "set": "FAIL" },
+      { "field": "rejection_reason_vent", "set": "Window area for ventilation must be at least 10% of the floor area." }
+    ],
+    "legal_ref": "National Building Code 2024, Part X"
+  }
+]

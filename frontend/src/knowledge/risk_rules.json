@@ -1,0 +1,58 @@
+[
+  {
+    "rule_id": "R-101",
+    "module": "Risk",
+    "description": "Riparian Land Development Ban",
+    "priority": 0,
+    "conditions": [
+      { "field": "is_riparian", "operator": "==", "value": true }
+    ],
+    "actions": [
+      { "field": "risk_status", "set": "FAIL" },
+      { "field": "rejection_reason_riparian", "set": "CRITICAL: Development on riparian land is strictly prohibited under the 2026 Physical Planning Act." }
+    ],
+    "legal_ref": "Physical and Land Use Planning Act 2026, Section 54"
+  },
+  {
+    "rule_id": "R-102",
+    "module": "Risk",
+    "description": "Nairobi River Flood Zone Restriction",
+    "priority": 0,
+    "conditions": [
+      { "field": "flood_zone_name", "operator": "==", "value": "Nairobi River Riparian" }
+    ],
+    "actions": [
+      { "field": "risk_status", "set": "FAIL" },
+      { "field": "rejection_reason_flood_nrb", "set": "ZONE BLACKLISTED: The Nairobi River basin is a designated 2026 High-Risk Flood Zone. No new permits allowed." }
+    ],
+    "legal_ref": "Government Notice No. 37 of March 2026"
+  },
+  {
+    "rule_id": "R-103",
+    "module": "Risk",
+    "description": "South C (Mbagathi River) Flood Zone Restriction",
+    "priority": 0,
+    "conditions": [
+      { "field": "flood_zone_name", "operator": "==", "value": "South C - Mbagathi Bank" }
+    ],
+    "actions": [
+      { "field": "risk_status", "set": "FAIL" },
+      { "field": "rejection_reason_flood_sc", "set": "ZONE BLACKLISTED: South C riparian banks are designated as flood-prone. Permanent construction prohibited." }
+    ],
+    "legal_ref": "Government Notice No. 37 of March 2026"
+  },
+  {
+    "rule_id": "R-104",
+    "module": "Risk",
+    "description": "Kasarani / Githurai Wetland Restriction",
+    "priority": 0,
+    "conditions": [
+      { "field": "flood_zone_name", "operator": "==", "value": "Kasarani Wetland" }
+    ],
+    "actions": [
+      { "field": "risk_status", "set": "FAIL" },
+      { "field": "rejection_reason_flood_kas", "set": "ZONE BLACKLISTED: Kasarani wetlands are identified as high-risk drainage areas in the 2026 survey." }
+    ],
+    "legal_ref": "Government Notice No. 37 of March 2026"
+  }
+]

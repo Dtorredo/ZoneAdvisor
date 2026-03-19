@@ -1,0 +1,96 @@
+[
+  {
+    "rule_id": "I-101",
+    "module": "Infrastructure",
+    "description": "Parking Requirements for Commercial",
+    "priority": 3,
+    "conditions": [
+      { "field": "land_use", "operator": "==", "value": "Commercial" },
+      { "field": "total_floor_area", "operator": ">", "value": 500 }
+    ],
+    "actions": [
+      { "field": "parking_bays_required", "set_formula": "Math.floor(facts.total_floor_area / 50)" }
+    ],
+    "legal_ref": "Nairobi Parking Standards 2019"
+  },
+  {
+    "rule_id": "I-102",
+    "module": "Infrastructure",
+    "description": "Sewer Connection and NEMA Approval",
+    "priority": 3,
+    "conditions": [
+      { "field": "plot_size_sqm", "operator": ">", "value": 300 }
+    ],
+    "actions": [
+      { "field": "sewer_connection", "set": "Required" },
+      { "field": "nema_approval", "set": "Required" }
+    ],
+    "legal_ref": "NEMA Environmental Requirements"
+  },
+  {
+    "rule_id": "I-103",
+    "module": "Infrastructure",
+    "description": "Fire Hydrant Requirement for Large Buildings",
+    "priority": 3,
+    "conditions": [
+      { "field": "total_floor_area", "operator": ">", "value": 1000 }
+    ],
+    "actions": [
+      { "field": "fire_hydrant", "set": "Required" }
+    ],
+    "legal_ref": "NBC2024 Clause 9.1"
+  },
+  {
+    "rule_id": "I-104",
+    "module": "Infrastructure",
+    "description": "Accessible Parking requirement",
+    "priority": 3,
+    "conditions": [
+      { "field": "parking_bays_required", "operator": ">", "value": 0 }
+    ],
+    "actions": [
+      { "field": "accessible_parking_bays", "set_formula": "Math.max(1, Math.ceil(facts.parking_bays_required * 0.01))" }
+    ],
+    "legal_ref": "National Building Code 2024, Handbook No. 1, Part XX (People Living With Disabilities)"
+  },
+  {
+    "rule_id": "I-105",
+    "module": "Infrastructure",
+    "description": "Solar Water Heating Requirement",
+    "priority": 3,
+    "conditions": [
+      { "field": "land_use", "operator": "==", "value": "Residential" },
+      { "field": "units", "operator": ">=", "value": 3 }
+    ],
+    "actions": [
+      { "field": "solar_heating", "set": "Mandatory" }
+    ],
+    "legal_ref": "Energy (Solar Water Heating) Regulations 2012"
+  },
+  {
+    "rule_id": "I-106",
+    "module": "Infrastructure",
+    "description": "Rainwater Harvesting Requirement",
+    "priority": 3,
+    "conditions": [
+      { "field": "roof_area_sqm", "operator": ">", "value": 100 }
+    ],
+    "actions": [
+      { "field": "rainwater_harvesting", "set": "Required" }
+    ],
+    "legal_ref": "Nairobi City County Water and Sewerage Services Act"
+  },
+  {
+    "rule_id": "I-107",
+    "module": "Infrastructure",
+    "description": "Water Storage Capacity",
+    "priority": 3,
+    "conditions": [
+      { "field": "occupancy", "operator": ">", "value": 0 }
+    ],
+    "actions": [
+      { "field": "min_water_storage_liters", "set_formula": "facts.occupancy * 150" }
+    ],
+    "legal_ref": "Building Code Water Supply Standards (150L per person)"
+  }
+]

@@ -1,0 +1,174 @@
+[
+  {
+    "rule_id": "Z-101",
+    "module": "Zoning",
+    "description": "Zone 1 CBD constraints",
+    "priority": 2,
+    "conditions": [
+      { "field": "zone_class", "operator": "==", "value": "Zone 1" }
+    ],
+    "actions": [
+      { "field": "max_plot_ratio", "set": 2.50 },
+      { "field": "max_ground_coverage", "set": 0.80 },
+      { "field": "max_floors", "set": 100 },
+      { "field": "min_plot_size_acre", "set": 0.1 },
+      { "field": "allowed_uses", "set": ["Commercial", "Residential", "Mixed-Use"] }
+    ],
+    "legal_ref": "Nairobi City Development Ordinances (Zone 1 CBD)"
+  },
+  {
+    "rule_id": "Z-102",
+    "module": "Zoning",
+    "description": "Zone 2 Industrial Area constraints",
+    "priority": 2,
+    "conditions": [
+      { "field": "zone_class", "operator": "==", "value": "Zone 2" }
+    ],
+    "actions": [
+      { "field": "max_plot_ratio", "set": 1.50 },
+      { "field": "max_ground_coverage", "set": 0.60 },
+      { "field": "max_floors", "set": 4 },
+      { "field": "min_plot_size_acre", "set": 0.25 },
+      { "field": "allowed_uses", "set": ["Industrial", "Warehousing"] }
+    ],
+    "legal_ref": "Nairobi City Development Ordinances (Zone 2)"
+  },
+  {
+    "rule_id": "Z-103",
+    "module": "Zoning",
+    "description": "Zone 3 Parklands, Westlands constraints",
+    "priority": 2,
+    "conditions": [
+      { "field": "zone_class", "operator": "==", "value": "Zone 3" }
+    ],
+    "actions": [
+      { "field": "max_plot_ratio", "set": 0.75 },
+      { "field": "max_ground_coverage", "set": 0.35 },
+      { "field": "max_floors", "set": 6 },
+      { "field": "min_plot_size_acre", "set": 0.25 },
+      { "field": "allowed_uses", "set": ["Residential", "Mixed-Use"] }
+    ],
+    "legal_ref": "Nairobi City Development Ordinances (Zone 3)"
+  },
+  {
+    "rule_id": "Z-104",
+    "module": "Zoning",
+    "description": "Zone 4 Kilimani, Kileleshwa, Riverside constraints",
+    "priority": 2,
+    "conditions": [
+      { "field": "zone_class", "operator": "==", "value": "Zone 4" }
+    ],
+    "actions": [
+      { "field": "max_plot_ratio", "set": 0.75 },
+      { "field": "max_ground_coverage", "set": 0.35 },
+      { "field": "max_floors", "set": 6 },
+      { "field": "min_plot_size_acre", "set": 0.25 },
+      { "field": "allowed_uses", "set": ["Residential"] }
+    ],
+    "legal_ref": "Nairobi City Development Ordinances (Zone 4)"
+  },
+  {
+    "rule_id": "Z-105",
+    "module": "Zoning",
+    "description": "Zone 5 Lavington, Loresho, Kyuna constraints",
+    "priority": 2,
+    "conditions": [
+      { "field": "zone_class", "operator": "==", "value": "Zone 5" }
+    ],
+    "actions": [
+      { "field": "max_plot_ratio", "set": 0.75 },
+      { "field": "max_ground_coverage", "set": 0.25 },
+      { "field": "max_floors", "set": 2 },
+      { "field": "min_plot_size_acre", "set": 0.5 },
+      { "field": "allowed_uses", "set": ["Residential"] }
+    ],
+    "legal_ref": "Nairobi City Development Ordinances (Zone 5)"
+  },
+  {
+    "rule_id": "Z-111",
+    "module": "Zoning",
+    "description": "Zone 11 South B, Nairobi West constraints",
+    "priority": 2,
+    "conditions": [
+      { "field": "zone_class", "operator": "==", "value": "Zone 11" }
+    ],
+    "actions": [
+      { "field": "max_plot_ratio", "set": 0.75 },
+      { "field": "max_ground_coverage", "set": 0.35 },
+      { "field": "max_floors", "set": 4 },
+      { "field": "min_plot_size_acre", "set": 0.125 },
+      { "field": "allowed_uses", "set": ["Residential"] }
+    ],
+    "legal_ref": "Nairobi City Development Ordinances (Zone 11)"
+  },
+  {
+    "rule_id": "Z-201",
+    "module": "Zoning",
+    "description": "Check Ground Coverage Exceedance",
+    "priority": 10,
+    "conditions": [
+      { "field": "calculated_ground_coverage", "operator": ">", "value_ref": "max_ground_coverage" }
+    ],
+    "actions": [
+      { "field": "zoning_status", "set": "FAIL" },
+      { "field": "rejection_reason_gc", "set": "Calculated ground coverage (${(calculated_ground_coverage*100).toFixed(1)}%) exceeds maximum permitted limit (${(max_ground_coverage*100).toFixed(1)}%)." }
+    ],
+    "legal_ref": "Nairobi Zoning Guide, Structural Constraints"
+  },
+  {
+    "rule_id": "Z-202",
+    "module": "Zoning",
+    "description": "Check Plot Ratio Exceedance",
+    "priority": 10,
+    "conditions": [
+      { "field": "calculated_plot_ratio", "operator": ">", "value_ref": "max_plot_ratio" }
+    ],
+    "actions": [
+      { "field": "zoning_status", "set": "FAIL" },
+      { "field": "rejection_reason_pr", "set": "Calculated plot ratio (${calculated_plot_ratio.toFixed(2)}) exceeds maximum permitted limit (${max_plot_ratio.toFixed(2)})." }
+    ],
+    "legal_ref": "Nairobi Zoning Guide, Structural Constraints"
+  },
+  {
+    "rule_id": "Z-203",
+    "module": "Zoning",
+    "description": "Check Max Floors Exceedance",
+    "priority": 10,
+    "conditions": [
+      { "field": "floors", "operator": ">", "value_ref": "max_floors" }
+    ],
+    "actions": [
+      { "field": "zoning_status", "set": "FAIL" },
+      { "field": "rejection_reason_fl", "set": "Floor count (${floors}) exceeds maximum allowed for this zone (Max: ${max_floors})." }
+    ],
+    "legal_ref": "Nairobi Zoning Guide, Height Constraints"
+  },
+  {
+    "rule_id": "Z-204",
+    "module": "Zoning",
+    "description": "Check Minimum Plot Size",
+    "priority": 10,
+    "conditions": [
+      { "field": "plot_size_acre", "operator": "<", "value_ref": "min_plot_size_acre" }
+    ],
+    "actions": [
+      { "field": "zoning_status", "set": "FAIL" },
+      { "field": "rejection_reason_ps", "set": "Plot size (${plot_size_acre.toFixed(3)} acres) is below the minimum required for this zone (Min: ${min_plot_size_acre} acres)." }
+    ],
+    "legal_ref": "Nairobi City Development Ordinances, Minimum Plot Sizes"
+  },
+  {
+    "rule_id": "Z-205",
+    "module": "Zoning",
+    "description": "Land Use Compatibility Check",
+    "priority": 10,
+    "conditions": [
+      { "field": "land_use", "operator": "not_in", "value_ref": "allowed_uses" }
+    ],
+    "actions": [
+      { "field": "zoning_status", "set": "FAIL" },
+      { "field": "rejection_reason_use", "set": "The selected land use (${land_use}) is not permitted in ${zone_class}. Permitted uses: ${allowed_uses.join(', ')}." }
+    ],
+    "legal_ref": "Nairobi City Development Ordinances, Land Use Tables"
+  }
+]
