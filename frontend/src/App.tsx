@@ -14,7 +14,6 @@ export default function Page() {
   const [info, setInfo] = useState<any>({ lrNumber: '' })
   const [isLoading, setIsLoading] = useState(false)
 
-  // Zone selection state — shared between map and form
   const [selectedZone, setSelectedZone] = useState<string | null>(null)
   const [zoneFormPatch, setZoneFormPatch] = useState<{ zoneId: string; lrPrefix: string; name: string } | null>(null)
 
@@ -46,11 +45,9 @@ export default function Page() {
     memory.roof_area_sqm = Number(formData.roofArea) || 0;
     memory.units = Number(formData.numUnits) || 0;
 
-    // Risk & Environmental
     memory.is_riparian = formData.isRiparian;
     memory.flood_zone_name = formData.floodZone;
 
-    // Provisions
     memory.parking_bays_provided = Number(formData.parkingProvided) || 0;
     memory.water_storage_provided_liters = Number(formData.waterStorageProvided) || 0;
     memory.has_lift = formData.hasLift;
@@ -78,31 +75,23 @@ export default function Page() {
       }));
     };
 
-    // Filter infrastructure items to only show what's relevant to the user's inputs.
-    // This mirrors the assessment form's conditional "Required Provisions" logic.
     const isInfraRelevant = (item: ReportItem): boolean => {
       const id = item.id;
-      // Parking: only relevant for Commercial or Mixed-Use
       if (id === 'I-101' || id === 'I-104') {
         return formData.intendedUse === 'Commercial' || formData.intendedUse === 'Mixed-Use';
       }
-      // Fire hydrant: only relevant if total floor area > 1000
       if (id === 'I-103') {
         return Number(formData.totalFloorArea) > 1000;
       }
-      // Solar heating: only for Residential with 3+ units
       if (id === 'I-105') {
         return formData.intendedUse === 'Residential' && Number(formData.numUnits) >= 3;
       }
-      // Rainwater harvesting: only if roof area > 100
       if (id === 'I-106') {
         return Number(formData.roofArea) > 100;
       }
-      // Water storage: only if occupancy provided
       if (id === 'I-107') {
         return Number(formData.occupancy) > 0;
       }
-      // All others (sewer/NEMA) are always relevant
       return true;
     };
 

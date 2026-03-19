@@ -1,7 +1,6 @@
 export type FactValue = string | number | boolean | null | string[];
 
 export interface WorkingMemory {
-  // Input facts
   lr_number: string;
   zone_class: string;
   plot_size_sqm: number;
@@ -20,11 +19,9 @@ export interface WorkingMemory {
   roof_area_sqm: number;
   units: number;
 
-  // Risk & Environmental
   is_riparian: boolean;
-  flood_zone_name: string; // "None" or specific zone name
+  flood_zone_name: string;
 
-  // Provided infrastructure (Dynamic Inputs)
   parking_bays_provided: number;
   has_lift: boolean;
   has_fire_hydrant: boolean;
@@ -32,7 +29,6 @@ export interface WorkingMemory {
   has_rainwater_harvesting: boolean;
   water_storage_provided_liters: number;
   
-  // Calculated facts
   calculated_ground_coverage: number;
   calculated_plot_ratio: number;
   plot_size_acre: number;

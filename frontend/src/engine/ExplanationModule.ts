@@ -18,7 +18,6 @@ export interface ReportContent {
   infrastructureItems: ReportItem[];
 }
 
-/** Helper: format a number safely, never returning NaN or undefined */
 function fmt(val: any, decimals = 2): string {
   const n = Number(val);
   if (val === undefined || val === null || isNaN(n)) return '—';
@@ -31,18 +30,13 @@ function pct(val: any): string {
   return (n * 100).toFixed(1) + '%';
 }
 
-/**
- * Generate human-readable descriptions with actual threshold values from Working Memory.
- */
 function buildDescription(log: LogEntry, memory: WorkingMemory): string {
-  // Always use the fully formatted rejection reason if the InferenceEngine provided one
   if (log.rejection_reason) {
     return log.rejection_reason;
   }
 
   const vals = log.actions_taken;
 
-  // --- Zoning descriptions with thresholds ---
   if (vals['rejection_reason_gc']) {
     return `Ground coverage ${pct(memory.calculated_ground_coverage)} exceeds maximum ${pct(memory.max_ground_coverage)} for ${memory.zone_class}`;
   }
@@ -59,14 +53,12 @@ function buildDescription(log: LogEntry, memory: WorkingMemory): string {
     return String(vals['rejection_reason_use']);
   }
 
-  // --- Zone constraint settings (PASS items) ---
   if (vals['max_plot_ratio'] !== undefined && vals['max_ground_coverage'] !== undefined) {
     const uses = vals['allowed_uses'];
     const usesStr = Array.isArray(uses) ? uses.join(', ') : '';
     return `Zone limits applied — Max PR: ${vals['max_plot_ratio']}, Max GC: ${pct(vals['max_ground_coverage'])}${usesStr ? '. Allowed uses: ' + usesStr : ''}`;
   }
 
-  // --- Safety descriptions with thresholds ---
   if (vals['rejection_reason_staircase']) {
     return `Staircase width: ${fmt(memory.staircase_width_m, 1)}m. Minimum required: 0.9m for residential buildings.`;
   }
@@ -95,7 +87,6 @@ function buildDescription(log: LogEntry, memory: WorkingMemory): string {
     return `Fire sprinklers required for buildings with ${memory.occupancy}+ occupants and ${memory.floors}+ storeys.`;
   }
 
-  // --- Infrastructure descriptions ---
   if (vals['parking_bays_required'] !== undefined) {
     return `${vals['parking_bays_required']} parking bays required (1 per 50 sq.m of ${fmt(memory.total_floor_area, 0)} sq.m commercial floor area)`;
   }
@@ -123,7 +114,6 @@ function buildDescription(log: LogEntry, memory: WorkingMemory): string {
     return `Sewer connection and NEMA approval required for plots exceeding 300 sq.m`;
   }
 
-  // --- Risk items ---
   if (vals['riparian_status'] === 'BLOCKED') {
     return 'Property is on designated riparian land. Development is prohibited.';
   }
@@ -131,7 +121,6 @@ function buildDescription(log: LogEntry, memory: WorkingMemory): string {
     return `Property is in flood zone: ${memory.flood_zone_name}. Special engineering assessment required.`;
   }
 
-  // --- Fallback ---
   if (log.status === 'FAIL') return 'Violation detected';
   if (log.status === 'PASS') return 'Requirement met';
   return 'Advisory Note';
